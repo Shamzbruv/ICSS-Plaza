@@ -3,31 +3,33 @@
 const products = [
   {
     id: 'coffee-jelly', name: 'Sweet & Spicy Gourmet Coffee Jelly', category: 'pantry', label: 'Pantry', price: 1200,
-    description: 'A rich coffee jelly with a sweet start and a Scotch bonnet kick.',
-    serving: 'Spoon it over grilled chicken, spread it on toast or add it to a cheese board.',
+    description: 'Jamaican coffee, tangy sweetness and a Scotch bonnet kick. The Hot jar pictured is 255 g.',
+    serving: 'Pair it with brie or aged cheddar, brush it over roast chicken or grilled vegetables, or spread it on toast.',
+    retailUrl: 'https://thingsjamaicanshopping.com/camgar-sweet-spicy-gourmet-coffee-jelly/',
     source: 'cm8880qft0007l803il0fadas'
   },
   {
     id: 'coffee-syrup', name: 'Gourmet Coffee Syrup', category: 'pantry', label: 'Pantry', price: 1000,
-    description: 'A sweet Jamaican coffee syrup for breakfast, dessert and drinks.',
-    serving: 'Drizzle it over pancakes, waffles or ice cream, or stir a little into a cold drink.',
+    description: 'Jamaican Blue Mountain coffee syrup infused with herbs and spices.',
+    serving: 'Drizzle it over pancakes or ice cream, or stir it into a latte or a cocktail.',
+    retailUrl: 'https://thingsjamaicanshopping.com/camgar-farm-gourmet-coffee-syrup/',
     source: 'cm8880qft0009l803911ee15e'
   },
   {
     id: 'coffee-bags', name: 'Coffee in Tea Bag', category: 'drinks', label: 'Coffee & drinks', price: 1400,
-    description: 'Ground Jamaican coffee in individual bags for an easy brew.',
+    description: 'Finely ground Jamaican coffee in individual steeping bags.',
     serving: 'Steep a bag in hot water for a quick cup, then add milk or sweetener to taste.',
     source: 'cm8880qft0005l803a1l7iujj'
   },
   {
     id: 'breadfruit-punch', name: 'Coffee Breadfruit Punch', category: 'drinks', label: 'Coffee & drinks', price: 800,
-    description: 'Creamy breadfruit meets Jamaican coffee and a touch of spice.',
+    description: 'A creamy blend of ripe breadfruit, Jamaican coffee and a touch of spice.',
     serving: 'Try it chilled alongside a Coffee Jackass Corn biscuit.',
     source: 'cm8880qgc000dl803kl3ja9nc'
   },
   {
     id: 'jackass-corn', name: 'Coffee Jackass Corn', category: 'snacks', label: 'Snacks', price: 400,
-    description: 'A traditional Jamaican biscuit with coffee and coconut.',
+    description: 'A traditional Jamaican jackass corn biscuit with coffee and coconut.',
     serving: 'Enjoy it with a fresh cup of coffee or as an afternoon snack.',
     source: 'cm8880qfs0003l803ayk8o2wr'
   }
@@ -177,14 +179,23 @@ function openProduct(product) {
     event.preventDefault();
     addItem(product, quantity.valueAsNumber);
   });
-  const source = element('a', { text: 'View in the current shop', className: 'text-link' });
+  const links = element('div', { className: 'detail-links' });
+  const source = element('a', { text: 'View on Camgar’s Take App', className: 'text-link' });
   source.href = 'https://take.app/camgarfarm/p/' + product.source;
   source.target = '_blank';
   source.rel = 'noopener';
+  links.append(source);
+  if (product.retailUrl) {
+    const retailer = element('a', { text: 'View at Things Jamaican', className: 'text-link' });
+    retailer.href = product.retailUrl;
+    retailer.target = '_blank';
+    retailer.rel = 'noopener';
+    links.append(retailer);
+  }
   copy.append(element('p', { text: product.label, className: 'product-type' }), title,
     element('p', { text: money(product.price), className: 'card-price' }),
     element('p', { text: product.description }),
-    element('p', { text: product.serving, className: 'serving-tip' }), form, source);
+    element('p', { text: product.serving, className: 'serving-tip' }), form, links);
   byId('detail').replaceChildren(productImage(product, product.name), copy);
   updateProductLink(product.id);
   if (!productDialog.open) productDialog.showModal();
