@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#651d2e">
+  <meta name="description" content="Browse sample meat cuts in Jamaican dollars and try a WhatsApp order for The Meat Shop.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Meat Shop | Storefront Preview">
+  <meta property="og:description" content="Browse Jamaican butcher shop cuts and try a sample WhatsApp order.">
+  <meta property="og:image" content="https://icssplaza.com/previews/the-meat-shop/hero.webp">
+  <meta property="og:url" content="https://icssplaza.com/previews/the-meat-shop/index.html">
+  <title>The Meat Shop | Storefront Preview</title>
+  <link rel="stylesheet" href="./shop.css">
+  <script defer src="./shop.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="top-note">Storefront demo <span aria-hidden="true">·</span> Sample prices and photos</div>
+  <header class="header">
+    <div class="wrap header-content">
+      <a class="brand" href="#shop" aria-label="The Meat Shop home">
+        <span>The Meat Shop</span><small>Jamaican butcher shop</small>
+      </a>
+      <a class="header-basket" href="#order"><span class="basket-icon" aria-hidden="true"></span> Basket <strong data-count>0</strong></a>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div id="shop">
+      <section class="wrap hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">From the butcher’s counter</p>
+          <h1 id="hero-title">Cuts for<br><em>your pot.</em></h1>
+          <p>Pick your cuts and build an order for WhatsApp.</p>
+        </div>
+        <img src="./hero.webp" alt="Sample butcher’s board with raw meat cuts and thyme" width="960" height="640" fetchpriority="high">
+      </section>
+
+      <section class="wrap catalogue" id="catalogue" aria-labelledby="catalogue-title">
+        <div class="section-heading">
+          <div><h2 id="catalogue-title" tabindex="-1">Shop meat cuts</h2><p>Sample prices in Jamaican dollars.</p></div>
+        </div>
+        <div class="filters" role="group" aria-label="Meat categories">
+          <button data-filter="all" aria-pressed="true" type="button">All cuts</button>
+          <button data-filter="chicken" aria-pressed="false" type="button">Chicken</button>
+          <button data-filter="pork" aria-pressed="false" type="button">Pork</button>
+          <button data-filter="beef" aria-pressed="false" type="button">Beef</button>
+          <button data-filter="goat" aria-pressed="false" type="button">Goat</button>
+        </div>
+        <p class="sr-only" id="filter-status" role="status"></p>
+        <div class="product-grid" id="products"></div>
+        <noscript><p>Turn on JavaScript to browse the sample cuts and try the order demo.</p></noscript>
+      </section>
+      <aside class="wrap shop-note" aria-label="How orders work">
+        <h2>How ordering works</h2>
+        <p>Add cuts to your basket and enter fictional delivery details to preview the WhatsApp message. The shop would confirm availability and the final price in WhatsApp.</p>
+      </aside>
+    </div>
+    <section class="wrap review" id="order" aria-labelledby="review-title" hidden>
+      <a class="back-link" href="#catalogue">Back to meat cuts</a>
+      <h1 id="review-title" tabindex="-1">Review your order</h1>
+      <div class="empty" id="empty-order" hidden>
+        <p>Your basket is empty.</p>
+        <a class="button button-burgundy" href="#catalogue">Browse meat cuts</a>
+      </div>
+      <div class="review-layout" id="filled-order">
+        <section class="order-card" aria-labelledby="order-items-title">
+          <h2 id="order-items-title">Your basket</h2>
+          <div id="order-items"></div>
+          <div class="estimate"><span>Estimated total</span><strong data-total>J$0</strong></div>
+          <p class="fine">The shop confirms availability and the final price in WhatsApp.</p>
+        </section>
+        <form class="order-card delivery-card" id="delivery-form" autocomplete="off">
+          <div class="form-heading"><h2>Delivery details</h2><button class="sample-button" id="sample-details" type="button">Use sample details</button></div>
+          <p class="fine">Use fictional details in this demo.</p>
+          <div class="field">
+            <label for="full-name">Full name</label>
+            <input id="full-name" name="fullName" maxlength="100" placeholder="e.g. Alex Demo" required>
+          </div>
+          <div class="field">
+            <label for="delivery-address">Delivery address</label>
+            <textarea id="delivery-address" name="address" rows="2" maxlength="300" placeholder="e.g. 12 Sample Lane, May Pen" required></textarea>
+          </div>
+          <div class="field">
+            <label for="contact-number">Contact number</label>
+            <input id="contact-number" name="phone" type="tel" inputmode="tel" maxlength="24" placeholder="e.g. 876-555-0142" required>
+          </div>
+          <button class="button button-whatsapp" type="submit">Send Order on WhatsApp <span class="arrow" aria-hidden="true"></span></button>
+          <p class="fine send-note">Demo mode. Opens a message preview only.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-content"><a class="brand" href="#shop"><span>The Meat Shop</span><small>Jamaican butcher shop</small></a><p>Storefront preview on <a href="https://icssplaza.com/">ICSS Plaza</a></p></div>
+  </footer>
+  <aside class="basket-bar" id="basket-bar" aria-label="Basket summary" hidden>
+    <div class="wrap basket-inner">
+      <div><span id="basket-pack-count">0 packs</span><strong data-total>J$0</strong></div>
+      <a class="button button-burgundy" href="#order">Review basket <span class="arrow" aria-hidden="true"></span></a>
+    </div>
+  </aside>
+  <p class="sr-only" id="basket-status" role="status"></p>
+
+  <dialog id="message-dialog" aria-labelledby="message-title">
+    <div class="message-panel">
+      <form method="dialog"><button type="submit" class="close" aria-label="Close message preview">×</button></form>
+      <p class="eyebrow">WhatsApp demo</p>
+      <h2 id="message-title">Your order message</h2>
+      <p class="fine">This is the prefilled message the shop would receive. Nothing has been sent.</p>
+      <pre id="message-text"></pre>
+    </div>
+  </dialog>
+</body>
+</html>
