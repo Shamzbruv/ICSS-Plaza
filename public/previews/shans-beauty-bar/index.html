@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#351e2c">
+  <meta name="description" content="A website preview for Shan’s Beauty Bar in May Pen, Jamaica. Explore sample services, beauty photography and an interactive appointment demo.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Shan’s Beauty Bar | Website Preview">
+  <meta property="og:description" content="Explore sample services, a beauty gallery and a step-by-step booking demo for Shan’s Beauty Bar in May Pen, Jamaica.">
+  <meta property="og:image" content="https://icssplaza.com/previews/shans-beauty-bar/hero.webp">
+  <meta property="og:image:alt" content="Illustrative beauty portrait for the Shan’s Beauty Bar demo">
+  <meta property="og:url" content="https://icssplaza.com/previews/shans-beauty-bar/index.html">
+  <title>Shan’s Beauty Bar | May Pen, Jamaica</title>
+  <link rel="stylesheet" href="./studio.css">
+  <script src="./studio.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap navigation">
+      <a class="wordmark" href="#top" aria-label="Shan’s Beauty Bar home">
+        <span>Shan’s</span><small>Beauty Bar</small>
+      </a>
+      <nav aria-label="Main navigation">
+        <a href="#services">Services</a><a href="#gallery">Gallery</a><a class="nav-book" href="#book">Book</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="top" class="hero" aria-labelledby="hero-title">
+      <div class="hero-image">
+        <img src="./hero.webp" alt="Sample portrait of a woman with styled lashes and a sleek updo" width="1200" height="800" fetchpriority="high">
+        <span class="photo-label">Sample photo</span>
+      </div>
+      <div class="wrap hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="spark" aria-hidden="true"></span> May Pen, Jamaica</p>
+          <h1 id="hero-title">Beauty in<br>the <em>details.</em></h1>
+          <p>Lashes, brows, hair and nails. Find your look, then choose a time that works for you.</p>
+          <a class="button button-light" href="#book">Book an Appointment <span class="arrow" aria-hidden="true"></span></a>
+          <a class="underlink hero-services" href="#services">Explore services</a>
+        </div>
+      </div>
+    </section>
+    <div class="preview-note"><strong>Website preview.</strong> Photos, prices and appointment times are samples.</div>
+
+    <section class="wrap services" id="services" aria-labelledby="services-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="spark" aria-hidden="true"></span> The beauty menu</p>
+          <h2 id="services-title">Services &amp; prices</h2>
+        </div>
+        <p>Sample prices in Jamaican dollars. Select a service to try booking it.</p>
+      </div>
+      <div class="category-picker" role="group" aria-label="Service categories">
+        <button type="button" data-category="lashes" aria-pressed="true">Lashes</button>
+        <button type="button" data-category="brows" aria-pressed="false">Brows</button>
+        <button type="button" data-category="hair" aria-pressed="false">Hair</button>
+        <button type="button" data-category="nails" aria-pressed="false">Nails</button>
+      </div>
+      <p class="sr-only" id="service-status" role="status"></p>
+      <div class="service-list" id="service-list"></div>
+      <noscript><p>Enable JavaScript to explore the sample service menu and booking flow.</p></noscript>
+    </section>
+
+    <section class="gallery-section" id="gallery" aria-labelledby="gallery-title">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="spark" aria-hidden="true"></span> Sample gallery</p><h2 id="gallery-title">Look inspiration.</h2></div>
+          <p>Illustrative photos for the preview. Tap a look to see it up close.</p>
+        </div>
+        <div class="gallery-grid">
+          <button class="gallery-card" type="button" data-image="lashes" data-title="Lash extensions">
+            <img src="./lashes.webp" width="600" height="600" loading="lazy" alt="Close-up of curled lash extensions">
+            <span>Lash extensions</span>
+          </button>
+          <button class="gallery-card" type="button" data-image="brows" data-title="Sculpted brows">
+            <img src="./brows.webp" width="600" height="600" loading="lazy" alt="Close-up of shaped and laminated brows">
+            <span>Sculpted brows</span>
+          </button>
+          <button class="gallery-card" type="button" data-image="hair" data-title="Body waves">
+            <img src="./hair.webp" width="600" height="600" loading="lazy" alt="Long dark hair styled in glossy body waves">
+            <span>Body waves</span>
+          </button>
+          <button class="gallery-card" type="button" data-image="nails" data-title="Glossy nail sets">
+            <img src="./nails.webp" width="600" height="600" loading="lazy" alt="Glossy blush almond nails with wine coloured tips">
+            <span>Glossy nail sets</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="book-section" id="book" aria-labelledby="booking-title">
+      <div class="wrap booking-layout">
+        <div class="booking-intro">
+          <p class="eyebrow"><span class="spark" aria-hidden="true"></span> Appointment demo</p>
+          <h2 id="booking-title">Book an Appointment</h2>
+          <p>Choose a service and try the booking process. This preview uses sample appointments and does not take personal details.</p>
+        </div>
+        <div class="booking-panel">
+          <ol class="steps" aria-label="Booking progress">
+            <li aria-current="step">Service</li><li>Time</li><li>Confirmation</li>
+          </ol>
+          <form id="booking-form">
+            <section class="booking-step" data-step="1" aria-labelledby="choose-service-title">
+              <h3 id="choose-service-title" tabindex="-1">Choose your service</h3>
+              <label for="book-service">Service</label>
+              <select id="book-service" required><option value="">Select a service</option></select>
+              <div class="selection-card" id="service-selection" hidden></div>
+              <button class="button button-plum" type="submit">Continue to sample times <span class="arrow" aria-hidden="true"></span></button>
+            </section>
+
+            <section class="booking-step" data-step="2" aria-labelledby="choose-time-title" hidden>
+              <div class="booking-step-heading">
+                <h3 id="choose-time-title" tabindex="-1">Choose a sample time</h3>
+                <p>All times shown in Jamaica time.</p>
+              </div>
+              <div class="selection-card" id="time-selection"></div>
+              <fieldset>
+                <legend>Sample date</legend>
+                <div class="choice-grid dates" id="sample-dates"></div>
+              </fieldset>
+              <fieldset>
+                <legend>Sample time</legend>
+                <div class="choice-grid times" id="sample-times"></div>
+              </fieldset>
+              <div class="booking-actions">
+                <button class="button button-plum" type="submit" id="confirm-booking" disabled>Confirm sample booking <span class="arrow" aria-hidden="true"></span></button>
+                <button class="underlink back-button" id="back-to-service" type="button">Back to services</button>
+              </div>
+            </section>
+          </form>
+          <section class="booking-step success" data-step="3" aria-labelledby="confirmed-title" hidden>
+            <span class="success-mark" aria-hidden="true">✓</span>
+            <h3 id="confirmed-title" tabindex="-1">Sample booking confirmed</h3>
+            <p>This is how your appointment summary would look.</p>
+            <dl class="receipt" id="booking-summary"></dl>
+            <p class="receipt-note">This was a demo. No appointment was created.</p>
+            <button class="button button-outline" id="start-over" type="button">Try another booking</button>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-layout">
+      <div><a class="wordmark" href="#top"><span>Shan’s</span><small>Beauty Bar</small></a><p>May Pen, Jamaica</p></div>
+      <div class="footer-links"><a href="#services">Service menu</a><a href="#book">Appointment demo</a><a href="https://icssplaza.com/">ICSS Plaza</a></div>
+    </div>
+  </footer>
+
+  <dialog id="photo-dialog" aria-labelledby="photo-title">
+    <div class="dialog-content">
+      <form method="dialog"><button aria-label="Close sample photo">×</button></form>
+      <img id="photo-large" alt="" width="600" height="600">
+      <div class="dialog-caption"><h2 id="photo-title">Sample photo</h2><p>Illustrative sample photo</p></div>
+    </div>
+  </dialog>
+</body>
+</html>
