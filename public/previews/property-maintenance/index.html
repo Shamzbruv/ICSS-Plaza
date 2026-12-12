@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en-JM">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#142430">
+  <meta name="description" content="Try a repair request and follow it from the team’s inbox through to completion.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Property Repair Request Demo">
+  <meta property="og:description" content="Try a repair request with a photo, then see how the team receives and manages it.">
+  <meta property="og:image" content="https://icssplaza.com/previews/property-maintenance/technician.webp">
+  <title>Property Repair Request Demo</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./config.js"></script>
+  <script defer src="./store.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Home">
+        <span class="brand-symbol" aria-hidden="true"><i></i></span>
+        <img class="brand-logo" src="data:," alt="" hidden>
+        <span data-brand>Repair requests</span>
+      </a>
+      <nav class="switcher" aria-label="Demo switcher">
+        <span>Demo</span><a href="#request" data-nav="customer">Try a repair request</a><a href="#team" data-nav="team">View team dashboard</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="home" class="page">
+      <div class="wrap hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Property repairs in Jamaica</p>
+          <h1 tabindex="-1">Tell us what<br>needs fixing.</h1>
+          <p class="lead">Describe the job, add a photo, and send your request to our team.</p>
+          <a class="button primary" href="#request">Request a repair <span class="arrow" aria-hidden="true"></span></a>
+        </div>
+        <figure class="hero-photo"><img src="./technician.webp" width="1120" height="750" alt="Maintenance technician working on the plumbing under a kitchen sink" fetchpriority="high"></figure>
+      </div>
+      <section class="wrap services" aria-labelledby="services-title">
+        <div class="section-intro"><h2 id="services-title">How can we help?</h2><p>Choose a service to get started.</p></div>
+        <div class="service-grid" id="service-grid"></div>
+      </section>
+      <section class="wrap area-strip" aria-labelledby="area-title">
+        <h2 id="area-title">Sample service areas</h2><p id="public-areas"></p>
+      </section>
+    </section>
+
+    <section class="page wrap request-page" id="request" hidden aria-labelledby="request-title">
+      <a class="back-link" href="#home">Back to website</a>
+      <div class="request-layout">
+        <div class="request-intro">
+          <p class="eyebrow"><span></span> Customer demo</p>
+          <h1 id="request-title" tabindex="-1">Request a repair</h1>
+          <p>Give the team enough detail to understand the job and follow up with you.</p>
+          <p class="privacy-note">Details and photos stay in this browser during the demo.</p>
+        </div>
+        <div class="form-card">
+          <ol class="progress" aria-label="Request progress">
+            <li aria-current="step"><span>1</span> The job</li><li><span>2</span> Contact &amp; review</li>
+          </ol>
+          <form id="repair-form" novalidate>
+            <section class="step" data-step="1" aria-labelledby="job-title">
+              <div class="panel-heading"><h2 id="job-title" tabindex="-1">Tell us about the job</h2><button class="text-button sample-button" id="sample" type="button">Try with sample details</button></div>
+              <div class="field"><label for="category">Service category</label><select id="category" required aria-describedby="category-error"><option value="">Choose a service</option></select><p class="field-error" id="category-error" hidden></p></div>
+              <div class="field"><label for="description">What needs fixing?</label><textarea id="description" rows="3" maxlength="1600" required aria-describedby="description-error" placeholder="The pipe under the kitchen sink is leaking when the tap is on."></textarea><p class="field-error" id="description-error" hidden></p></div>
+              <div class="field">
+                <p class="field-label">Repair photo <span>Optional</span></p>
+                <div class="upload" id="upload-zone">
+                  <div class="thumbnail" id="draft-thumbnail" hidden><img alt="Attached repair photo" width="84" height="68"></div>
+                  <div class="upload-controls">
+                    <p id="photo-label">Add a photo to show the issue.</p>
+                    <div class="upload-actions"><button class="text-button" id="choose-photo" type="button">Choose photo</button><button class="text-button" id="take-photo" type="button">Take photo</button><button class="text-button" id="remove-photo" type="button" hidden>Remove photo</button></div>
+                  </div>
+                </div>
+                <input id="photo-file" type="file" accept="image/*" hidden>
+                <input id="photo-camera" type="file" accept="image/*" capture="environment" hidden>
+                <p class="field-error" id="photo-error" role="alert" hidden></p>
+              </div>
+              <button class="button primary form-next" type="submit" id="continue">Continue to contact details <span class="arrow" aria-hidden="true"></span></button>
+            </section>
+            <section class="step" data-step="2" hidden aria-labelledby="contact-title">
+              <h2 id="contact-title" tabindex="-1">Tell us where to reach you</h2>
+              <div class="contact-fields">
+                <div class="field"><label for="customer">Name</label><input id="customer" autocomplete="name" maxlength="100" required aria-describedby="customer-error"><p class="field-error" id="customer-error" hidden></p></div>
+                <div class="field"><label for="phone">Phone number</label><input id="phone" type="tel" autocomplete="tel" maxlength="26" placeholder="876-555-0148" required aria-describedby="phone-error"><p class="field-error" id="phone-error" hidden></p></div>
+              </div>
+              <div class="field"><label for="location">Property location or area</label><input id="location" list="areas" maxlength="140" placeholder="e.g. Portmore" required aria-describedby="location-error"><datalist id="areas"></datalist><p class="field-error" id="location-error" hidden></p></div>
+              <div class="field"><label for="access">Access instructions <span>Optional</span></label><textarea id="access" rows="2" maxlength="600" placeholder="e.g. Call when you arrive at the gate."></textarea></div>
+              <section class="compact-review" aria-labelledby="review-title"><h3 id="review-title">Review your request</h3><div id="review-content"></div></section>
+              <div class="form-actions"><button class="button secondary" id="previous" type="button">Back</button><button class="button primary" id="submit" type="submit">Send repair request <span class="arrow" aria-hidden="true"></span></button></div>
+              <p class="field-error" id="submit-error" role="alert" hidden></p>
+            </section>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="page wrap done-page" id="done" hidden aria-labelledby="done-title">
+      <div class="confirmation">
+        <div class="check" aria-hidden="true"><span></span></div>
+        <p class="eyebrow">Repair request received</p>
+        <h1 id="done-title" tabindex="-1">Thanks for letting us know.</h1>
+        <p>The team can review your request and contact you to arrange the next step.</p>
+        <div class="reference"><span>Request reference</span><strong id="done-ref"></strong></div>
+        <a class="button primary" id="open-submitted" href="#team">See this request in the dashboard <span class="arrow" aria-hidden="true"></span></a>
+        <a class="back-link" href="#home">Back to website</a>
+      </div>
+    </section>
+
+    <section class="page team" id="team" hidden aria-labelledby="team-title">
+      <div class="wrap team-wrap">
+        <div class="team-heading">
+          <div><p class="eyebrow"><span></span> Team demo</p><h1 id="team-title" tabindex="-1">Request inbox</h1><p>Sample jobs and requests submitted from this browser.</p></div>
+          <button class="button secondary" id="reset" type="button">Reset demo data</button>
+        </div>
+        <div class="team-layout">
+          <section class="inbox" aria-label="Repair requests">
+            <div class="inbox-controls">
+              <label class="sr-only" for="search">Search by customer name or reference number</label>
+              <input id="search" type="search" placeholder="Search name or reference">
+              <div class="filters" id="status-filters" role="group" aria-label="Filter requests by status"></div>
+            </div>
+            <p class="sr-only" id="inbox-count" role="status"></p>
+            <div id="request-list"></div>
+          </section>
+          <section class="detail" id="detail" aria-label="Request details"></section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer"><span data-brand>Repair requests</span><span>Interactive demo · Built with <a href="https://icssplaza.com/">ICSS Plaza</a></span></footer>
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+  <dialog id="photo-dialog" aria-labelledby="photo-title"><div class="dialog-body"><form method="dialog"><button class="close" aria-label="Close full photo">×</button></form><h2 id="photo-title">Repair photo</h2><img id="full-photo" alt="Full repair photo" width="840" height="630"></div></dialog>
+  <dialog id="reset-dialog" aria-labelledby="reset-title"><div class="dialog-body"><h2 id="reset-title">Reset demo data?</h2><p>This removes requests and changes made in this browser and restores the three sample jobs.</p><div class="form-actions"><form method="dialog"><button class="button secondary" autofocus>Cancel</button></form><button class="button primary" type="button" id="confirm-reset">Reset demo data</button></div></div></dialog>
+</body>
+</html>
