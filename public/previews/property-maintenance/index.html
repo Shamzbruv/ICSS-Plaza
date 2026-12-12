@@ -33,6 +33,7 @@
 
   <main id="main" tabindex="-1">
     <section id="home" class="page">
+      <div class="scroll-progress" aria-hidden="true"><span></span></div>
       <div class="wrap hero">
         <div class="hero-copy">
           <p class="eyebrow"><span></span> Property repairs in Jamaica</p>
@@ -43,11 +44,63 @@
         <figure class="hero-photo"><img src="./technician.webp" width="1120" height="750" alt="Maintenance technician working on the plumbing under a kitchen sink" fetchpriority="high"></figure>
       </div>
       <section class="wrap services" aria-labelledby="services-title">
-        <div class="section-intro"><h2 id="services-title">How can we help?</h2><p>Choose a service to get started.</p></div>
+        <div class="section-intro" data-reveal><h2 id="services-title">How can we help?</h2><p>Choose a service to get started.</p></div>
         <div class="service-grid" id="service-grid"></div>
       </section>
-      <section class="wrap area-strip" aria-labelledby="area-title">
-        <h2 id="area-title">Sample service areas</h2><p id="public-areas"></p>
+
+      <section class="process-band" aria-labelledby="process-title">
+        <div class="wrap">
+          <div class="wide-heading" data-reveal>
+            <p class="eyebrow"><span></span> How it works</p><h2 id="process-title">From report to repair.</h2>
+            <p>Know what happens after you send a request.</p>
+          </div>
+          <ol class="process-list">
+            <li data-reveal><span class="step-number">1</span><h3>Tell us what’s wrong</h3><p>Choose a service, describe the problem, and add a photo if it helps.</p></li>
+            <li data-reveal><span class="step-number">2</span><h3>Get a reference</h3><p>Keep the reference number so you can identify the job when the team gets in touch.</p></li>
+            <li data-reveal><span class="step-number">3</span><h3>Arrange the next step</h3><p>The team reviews the details and contacts you to discuss access or schedule a visit.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="wrap common-jobs" aria-labelledby="jobs-title">
+        <div class="wide-heading" data-reveal><p class="eyebrow"><span></span> Example repairs</p><h2 id="jobs-title">Small jobs worth sorting out.</h2><p>Choose a repair to open the request form with that service selected.</p></div>
+        <div class="jobs-grid" id="jobs-grid"></div>
+      </section>
+
+      <section class="walkthrough" aria-labelledby="walkthrough-title">
+        <div class="wrap walkthrough-layout">
+          <figure class="walkthrough-photo" data-reveal="media">
+            <img src="./sample-repair.webp" width="940" height="705" alt="Water pooling below a leaking kitchen sink drain" loading="lazy">
+            <figcaption><span></span> Sample repair photo</figcaption>
+          </figure>
+          <div class="walkthrough-copy" data-reveal>
+            <div class="wide-heading"><p class="eyebrow"><span></span> Try the walkthrough</p><h2 id="walkthrough-title">See what a good request looks like.</h2></div>
+            <blockquote>The pipe under the kitchen sink leaks when the tap is on. The base of the cabinet is getting wet.</blockquote>
+            <p>The example includes a description, contact details and this photo. You can change any of them before submitting.</p>
+            <a class="button primary" id="try-sample-home" href="#request">Try with sample details <span class="arrow" aria-hidden="true"></span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="wrap coverage" aria-labelledby="area-title">
+        <div class="coverage-layout">
+          <div class="wide-heading" data-reveal><p class="eyebrow"><span></span> Where the job is</p><h2 id="area-title">For homes, rentals and small businesses.</h2><p>Tell the team where the property is and include any access details they’ll need to arrange a visit.</p></div>
+          <div class="area-card" data-reveal><h3>Sample service areas</h3><ul id="public-areas"></ul><p>You can also type your own area in the request form.</p></div>
+        </div>
+      </section>
+
+      <section class="wrap questions" aria-labelledby="questions-title">
+        <div class="wide-heading" data-reveal><p class="eyebrow"><span></span> Before you send</p><h2 id="questions-title">Common questions.</h2></div>
+        <div class="faq-list">
+          <details data-reveal><summary>Do I need to add a photo?</summary><p>No. A photo helps the team see the problem, but you can send a request with a written description alone.</p></details>
+          <details data-reveal><summary>What should I include in the description?</summary><p>Say what’s wrong, where it is, and when it happens. Include any detail that would help someone find or understand the problem.</p></details>
+          <details data-reveal><summary>Can I make a request for a rental or business property?</summary><p>Yes. Enter the property location and use the optional access instructions to add a gate code, call-ahead instruction, or someone the team should meet on site. Use fictional details in this demonstration.</p></details>
+          <details data-reveal><summary>Does submitting book a visit?</summary><p>A request gives the team the details to review. They can then contact you to agree the next step and arrange a time.</p></details>
+        </div>
+      </section>
+
+      <section class="wrap bottom-section" aria-labelledby="bottom-title">
+        <div class="bottom-card" data-reveal><div><h2 id="bottom-title">Ready to request a repair?</h2><p>Start with what needs fixing. You can add a photo along the way.</p></div><a class="button primary" href="#request">Request a repair <span class="arrow" aria-hidden="true"></span></a></div>
       </section>
     </section>
 

@@ -76,9 +76,15 @@ function configure() {
     logo.src = config.logo;
     logo.hidden = false;
   }
-  byId('public-areas').textContent = config.areas.join(' · ');
+  byId('public-areas').append(...config.areas.map(area => node('li', area)));
   byId('areas').append(...config.areas.map(area => new Option(area)));
   const grid = byId('service-grid');
+  const jobs = byId('jobs-grid');
+  function selectService(service) {
+    byId('category').value = service.id;
+    showError('category', '');
+    setStep(1);
+  }
   for (const service of config.services) {
     byId('category').append(new Option(service.name, service.id));
     const card = link('#request', undefined, 'service-card');
@@ -87,13 +93,61 @@ function configure() {
     const arrow = node('span', undefined, 'arrow');
     arrow.setAttribute('aria-hidden', 'true');
     card.append(icon, node('strong', service.name), node('small', service.description), arrow);
-    card.addEventListener('click', () => {
-      byId('category').value = service.id;
-      showError('category', '');
-      setStep(1);
-    });
+    card.dataset.reveal = '';
+    card.addEventListener('click', () => selectService(service));
     grid.append(card);
+    if (!service.example) continue;
+    const example = link('#request', undefined, 'job-card');
+    example.dataset.reveal = 'media';
+    const image = node('img');
+    image.src = service.example.photo;
+    image.alt = service.example.alt;
+    image.loading = 'lazy';
+    image.width = 600;
+    image.height = 600;
+    const copy = node('span', undefined, 'job-card-copy');
+    const next = node('span', undefined, 'arrow');
+    next.setAttribute('aria-hidden', 'true');
+    copy.append(node('small', service.name), node('strong', service.example.title), next);
+    example.append(image, copy);
+    example.addEventListener('click', () => selectService(service));
+    jobs.append(example);
   }
+  jobs.closest('section').hidden = !jobs.children.length;
+}
+
+function enableScrollMotion() {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const home = byId('home');
+  const progressBar = home.querySelector('.scroll-progress span');
+  const observer = new IntersectionObserver((entries, instance) => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('revealed');
+      instance.unobserve(entry.target);
+    }
+  }, { threshold: .14, rootMargin: '0px 0px -24px 0px' });
+  for (const section of home.querySelectorAll('[data-reveal]')) observer.observe(section);
+  home.classList.add('scroll-motion');
+  home.addEventListener('focusin', event => {
+    const block = event.target.closest('[data-reveal]');
+    if (block) block.classList.add('revealed');
+  });
+  let frame = 0;
+  function update() {
+    frame = 0;
+    if (home.hidden) return;
+    const travel = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = travel > 0 ? Math.max(0, Math.min(1, window.scrollY / travel)) : 0;
+    progressBar.style.transform = 'scaleX(' + progress + ')';
+  }
+  function schedule() {
+    if (!frame) frame = requestAnimationFrame(update);
+  }
+  window.addEventListener('scroll', schedule, { passive: true });
+  window.addEventListener('resize', schedule);
+  window.addEventListener('hashchange', schedule);
+  schedule();
 }
 
 function readDraft() {
@@ -514,6 +568,7 @@ async function resetDemo() {
 }
 
 configure();
+enableScrollMotion();
 for (const id of fields) byId(id).addEventListener('input', () => {
   if (id !== 'access') showError(id, '');
   if (step === 2) updateReview();
@@ -521,6 +576,10 @@ for (const id of fields) byId(id).addEventListener('input', () => {
 byId('repair-form').addEventListener('submit', submitRequest);
 byId('previous').addEventListener('click', () => setStep(1, true));
 byId('sample').addEventListener('click', fillSample);
+byId('try-sample-home').addEventListener('click', () => {
+  setStep(1);
+  fillSample();
+});
 byId('choose-photo').addEventListener('click', () => byId('photo-file').click());
 byId('take-photo').addEventListener('click', () => byId('photo-camera').click());
 byId('photo-file').addEventListener('change', choosePhoto);
